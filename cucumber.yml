@@ -1,0 +1,17 @@
+<%
+  # Per-process suffix so parallel_cucumber workers don't overwrite each other.
+  # parallel_tests sets TEST_ENV_NUMBER to '' for worker 1, '2' for worker 2, etc.
+  worker = ENV['TEST_ENV_NUMBER'].to_s.empty? ? '1' : ENV['TEST_ENV_NUMBER']
+  rerun_path = "rerun_output/parallel_#{worker}.txt"
+%>
+
+default: --format pretty --strict
+smoke:   --tags @smoke --format pretty
+wip:     --tags @wip --wip
+
+# Local CI run — adds Allure results + rerun file for the current process.
+ci: --format pretty --format AllureCucumber::CucumberFormatter --format rerun --out <%= rerun_path %> --strict
+
+# Used by parallel_cucumber workers. Same formatters as ci, but each worker
+# writes its own rerun file under rerun_output/parallel_<n>.txt.
+parallel: --format pretty --format AllureCucumber::CucumberFormatter --format rerun --out <%= rerun_path %> --strict
