@@ -1,7 +1,7 @@
 require 'yaml'
 
 module ConfigLoader
-  CONFIG_DIR = File.expand_path('../../../config', __dir__)
+  CONFIG_DIR = File.expand_path('../../config', __dir__)
   DEFAULT_ENVIRONMENT = 'test'.freeze
   DEFAULT_WAIT_SECONDS = 10
 

@@ -14,9 +14,13 @@ class CheckoutInfoPage < BasePage
   end
 
   def fill_shipping(first_name:, last_name:, postal_code:)
-    fill_field(FIRST_NAME_FIELD, first_name)
-    fill_field(LAST_NAME_FIELD, last_name)
-    fill_field(POSTAL_CODE_FIELD, postal_code)
+    # SauceDemo's checkout-step-one is flaky with Selenium's native send_keys
+    # in headless Chrome — set() sometimes drops focus between fields and
+    # leaves later inputs empty. fill_in resolves inputs by HTML `name`
+    # attribute and handles the focus/typing more reliably here.
+    fill_in('firstName',  with: first_name)
+    fill_in('lastName',   with: last_name)
+    fill_in('postalCode', with: postal_code)
   end
 
   def continue

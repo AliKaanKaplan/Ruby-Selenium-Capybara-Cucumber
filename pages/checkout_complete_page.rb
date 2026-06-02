@@ -18,6 +18,6 @@ class CheckoutCompletePage < BasePage
   end
 
   def back_home
-    click_element(BACK_HOME)
+    js_click(BACK_HOME)
   end
 end

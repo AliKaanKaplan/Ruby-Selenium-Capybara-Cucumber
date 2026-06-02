@@ -25,10 +25,10 @@ class CheckoutOverviewPage < BasePage
   end
 
   def finish
-    click_element(FINISH_BUTTON)
+    js_click(FINISH_BUTTON)
   end
 
   def cancel
-    click_element(CANCEL_BUTTON)
+    js_click(CANCEL_BUTTON)
   end
 end

@@ -25,11 +25,11 @@ class CartPage < BasePage
   end
 
   def proceed_to_checkout
-    click_element(CHECKOUT_BUTTON)
+    js_click(CHECKOUT_BUTTON)
   end
 
   def continue_shopping
-    click_element(CONTINUE_SHOPPING)
+    js_click(CONTINUE_SHOPPING)
   end
 
   def remove_item(product_name)

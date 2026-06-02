@@ -40,7 +40,7 @@ class InventoryPage < BasePage
   end
 
   def open_cart
-    click_element(CART_LINK)
+    js_click(CART_LINK)
   end
 
   def sort_by(label)

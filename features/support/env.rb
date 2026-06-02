@@ -2,7 +2,7 @@ require 'capybara/cucumber'
 require 'rspec/expectations'
 require 'fileutils'
 
-project_root = File.expand_path('../../..', __dir__)
+project_root = File.expand_path('../..', __dir__)
 $LOAD_PATH.unshift(project_root) unless $LOAD_PATH.include?(project_root)
 
 begin
